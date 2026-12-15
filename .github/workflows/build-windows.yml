@@ -52,7 +52,9 @@ jobs:
           $stage = Join-Path $PWD 'artifacts\\source'
           New-Item -ItemType Directory -Force $stage | Out-Null
           robocopy '.\\BLOODLINE_X' $stage /E /XD bin obj .git /NFL /NDL /NJH /NJS
-          if ($LASTEXITCODE -ge 8) { throw "Source staging failed with robocopy exit code $LASTEXITCODE" }
+          $copyExitCode = $LASTEXITCODE
+          if ($copyExitCode -ge 8) { throw "Source staging failed with robocopy exit code $copyExitCode" }
+          $global:LASTEXITCODE = 0
           Compress-Archive -Path (Join-Path $stage '*') -DestinationPath '.\\artifacts\\ItzCyrusMacro_Source.zip' -CompressionLevel Optimal -Force
           Remove-Item -Recurse -Force $stage
 
