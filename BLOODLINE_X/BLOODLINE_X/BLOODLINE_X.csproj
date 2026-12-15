@@ -6,7 +6,7 @@
     <UseWindowsForms>true</UseWindowsForms>
     <Nullable>enable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
-    <AssemblyName>ItzCyrusMacro</AssemblyName>
+    <AssemblyName>ItzCyrus Macro</AssemblyName>
     <RootNamespace>BLOODLINE_X</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <Platforms>x64</Platforms>
