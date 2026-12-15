@@ -188,12 +188,12 @@ public partial class MainWindow : Window
         };
         var heroGrid = new Grid(); heroGrid.ColumnDefinitions.Add(new ColumnDefinition()); heroGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         var heroText = new StackPanel();
-        heroText.Children.Add(Txt("BLOODLINE X", 30, Brushes.White, FontWeights.Black));
+        heroText.Children.Add(Txt("ItzCyrus Macro", 30, Brushes.White, FontWeights.Black));
         heroText.Children.Add(Txt("PRECISION TOOLS. CLEAN PERFORMANCE.", 10, (Brush)FindResource("AccentBrush"), FontWeights.Bold));
         heroText.Children.Add(Txt("Native Windows gaming utilities crafted by ItzCyrus.", 12, (Brush)FindResource("MutedBrush")));
         heroGrid.Children.Add(heroText);
         var mark = new Border { Width = 78, Height = 78, CornerRadius = new CornerRadius(20), Background = new SolidColorBrush(Color.FromRgb(182, 255, 53)), VerticalAlignment = VerticalAlignment.Center };
-        mark.Child = Txt("BX", 26, new SolidColorBrush(Color.FromRgb(10, 17, 10)), FontWeights.Black);
+        mark.Child = Txt("ICM", 20, new SolidColorBrush(Color.FromRgb(10, 17, 10)), FontWeights.Black);
         Grid.SetColumn(mark, 1); heroGrid.Children.Add(mark); hero.Child = heroGrid; body.Children.Add(hero);
 
         var metrics = new UniformGrid { Columns = 4, Margin = new Thickness(0, 0, 0, 16) };
@@ -231,7 +231,7 @@ public partial class MainWindow : Window
 
     private UIElement BuildMacroPage()
     {
-        var scroll = PageShell("Macro Studio", "Original BloodLine sequence preserved with a native Windows input engine.", out var body);
+        var scroll = PageShell("Macro Studio", "Original macro sequence preserved with a native Windows input engine.", out var body);
         var main = Card("MACRO ENGINE", "Right mouse release triggers one sequence");
         var header = new DockPanel();
         _macroStatus = Txt(_settings.MacroEnabled ? "● ACTIVE" : "● DISABLED", 22, _settings.MacroEnabled ? (Brush)FindResource("AccentBrush") : Brushes.IndianRed, FontWeights.Bold);
@@ -406,7 +406,7 @@ public partial class MainWindow : Window
         startup.Children.Add(ActionButton("Manage Startup in Windows", () => OpenWindowsSettings("ms-settings:startupapps")));
         body.Children.Add(WrapCard(startup));
 
-        body.Children.Add(Txt("Performance depends on the game, hardware, drivers and background workload. BLOODLINE X does not promise a specific FPS increase.", 10, (Brush)FindResource("MutedBrush")));
+        body.Children.Add(Txt("Performance depends on the game, hardware, drivers and background workload. ItzCyrus Macro does not promise a specific FPS increase.", 10, (Brush)FindResource("MutedBrush")));
         return scroll;
     }
 
@@ -452,7 +452,7 @@ public partial class MainWindow : Window
         brand.Children.Add(Txt("Version 1.0.0  •  Windows 10 / Windows 11  •  x64", 11, (Brush)FindResource("MutedBrush")));
         body.Children.Add(WrapCard(brand));
 
-        var credits = Card("CREDITS", "Original BloodLine macro lineage");
+        var credits = Card("CREDITS", "Original macro lineage");
         credits.Children.Add(Txt("Original creators: AmirAlone and KasraKhaeN", 13, Brushes.White, FontWeights.SemiBold));
         credits.Children.Add(Txt("BLOODLINE X is a native C# / WPF desktop implementation. The original key order and right-button-release trigger are retained.", 11, (Brush)FindResource("MutedBrush")));
         body.Children.Add(WrapCard(credits));
