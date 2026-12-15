@@ -19,7 +19,7 @@ Install the .NET 10 SDK on Windows, then run:
 dotnet publish .\BLOODLINE_X\BLOODLINE_X\BLOODLINE_X.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o .\publish
 ```
 
-The generated executable is `publish/ItzCyrus%20Macro.exe`.
+The generated executable is `publish/ItzCyrus Macro.exe`.
 
 ## Automated Windows build
 GitHub Actions builds the x64 self-contained EXE and attaches it together with a clean source ZIP to each successful workflow run:
