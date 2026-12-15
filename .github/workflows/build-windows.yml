@@ -4,57 +4,26 @@ on:
   push:
     branches: [main]
     paths:
-      - 'source-archive/**'
+      - 'BLOODLINE_X/**'
       - '.github/workflows/build-windows.yml'
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   build:
-    name: Restore, publish and package
+    name: Build and package Windows x64
     runs-on: windows-latest
     steps:
-      - name: Checkout repository
+      - name: Checkout source
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
-      - name: Reconstruct project from archive
+      - name: Verify WPF project
         shell: pwsh
         run: |
-          $parts = @(
-            'source-archive/part-01.b64',
-            'source-archive/part-01b.b64',
-            'source-archive/part-02.b64',
-            'source-archive/part-03.b64',
-            'source-archive/part-04.b64'
-          )
-          $encoded = ($parts | ForEach-Object { (Get-Content -Raw $_).Trim() }) -join ''
-          if ($encoded.Length -ne 37976) {
-            throw "Source archive payload length mismatch: expected 37976, got $($encoded.Length)."
-          }
-          [IO.File]::WriteAllBytes('source.tar.gz', [Convert]::FromBase64String($encoded))
-          tar -xzf source.tar.gz -C .
           if (!(Test-Path '.\BLOODLINE_X\BLOODLINE_X\BLOODLINE_X.csproj')) {
-            throw 'The WPF project file was not found after extraction.'
-          }
-          Remove-Item -Recurse -Force '.\source-archive'
-          Remove-Item -Force '.\source.tar.gz'
-
-      - name: Commit extracted source tree
-        shell: pwsh
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git diff --cached --quiet
-          if ($LASTEXITCODE -ne 0) {
-            git commit -m "Import BLOODLINE X WPF source project"
-            git fetch origin main
-            git rebase origin/main
-            git push origin HEAD:main
+            throw 'BLOODLINE_X WPF project was not found in the repository.'
           }
 
       - name: Install .NET 10 SDK
@@ -62,10 +31,10 @@ jobs:
         with:
           dotnet-version: '10.0.x'
 
-      - name: Restore dependencies
+      - name: Restore
         run: dotnet restore .\BLOODLINE_X\BLOODLINE_X.sln
 
-      - name: Publish self-contained Windows x64 executable
+      - name: Publish self-contained single-file EXE
         run: >
           dotnet publish .\BLOODLINE_X\BLOODLINE_X\BLOODLINE_X.csproj
           --configuration Release
@@ -77,12 +46,12 @@ jobs:
           -p:DebugType=embedded
           --output .\artifacts\publish
 
-      - name: Create source ZIP
+      - name: Package complete source
         shell: pwsh
         run: |
           Compress-Archive -Path '.\BLOODLINE_X' -DestinationPath '.\artifacts\BLOODLINE_X_Source.zip' -CompressionLevel Optimal -Force
 
-      - name: Upload EXE and source package
+      - name: Upload EXE and source ZIP
         uses: actions/upload-artifact@v4
         with:
           name: BLOODLINE-X-Windows-x64
