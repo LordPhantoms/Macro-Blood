@@ -1,0 +1,19 @@
+BLOODLINE X — package contents
+
+BLOODLINE_X.sln                         Visual Studio solution
+BLOODLINE_X/BLOODLINE_X.csproj          .NET 10 WPF project settings
+BLOODLINE_X/App.xaml                    Global theme and resources
+BLOODLINE_X/MainWindow.xaml             Native desktop window layout
+BLOODLINE_X/MainWindow.xaml.cs          Screens, navigation and application wiring
+BLOODLINE_X/Models/                     Local settings and profile models
+BLOODLINE_X/Services/                   Persistence, startup, cleanup and Windows launch helpers
+BLOODLINE_X/Macro/                      Native global input watcher and macro engine
+BLOODLINE_X/Crosshair/                  Click-through overlay and crosshair drawing
+BLOODLINE_X/Performance/                CPU/RAM/process and GPU information
+SOURCE_ANALYSIS_FA.md                   Analysis of the original BloodLine.py behavior
+.github/workflows/build-windows.yml     GitHub Actions Windows x64 publisher
+Build-Release.ps1                       Local PowerShell Release publish script
+README_FA.md                            Persian build and usage guide
+
+Build target: net10.0-windows / win-x64 / Release / Self-contained / Single-file
+No Python runtime or Python package dependency is used by the desktop application.

@@ -1,0 +1,37 @@
+name: Build BLOODLINE X (Windows x64)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  publish:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore
+        run: dotnet restore .\BLOODLINE_X.sln
+
+      - name: Publish self-contained single-file EXE
+        run: >-
+          dotnet publish .\BLOODLINE_X\BLOODLINE_X.csproj
+          -c Release -r win-x64 --self-contained true
+          -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:EnableCompressionInSingleFile=true
+          -o .\artifacts\publish
+
+      - name: Upload Windows x64 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: BLOODLINE-X-Windows-x64
+          path: .\artifacts\publish\BLOODLINE_X.exe
+          if-no-files-found: error
