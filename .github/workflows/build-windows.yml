@@ -46,10 +46,15 @@ jobs:
           -p:DebugType=embedded
           --output .\artifacts\publish
 
-      - name: Package complete source
+      - name: Package clean source without build outputs
         shell: pwsh
         run: |
-          Compress-Archive -Path '.\BLOODLINE_X' -DestinationPath '.\artifacts\BLOODLINE_X_Source.zip' -CompressionLevel Optimal -Force
+          $stage = Join-Path $PWD 'artifacts\\source'
+          New-Item -ItemType Directory -Force $stage | Out-Null
+          robocopy '.\\BLOODLINE_X' $stage /E /XD bin obj .git /NFL /NDL /NJH /NJS
+          if ($LASTEXITCODE -ge 8) { throw "Source staging failed with robocopy exit code $LASTEXITCODE" }
+          Compress-Archive -Path (Join-Path $stage '*') -DestinationPath '.\\artifacts\\BLOODLINE_X_Source.zip' -CompressionLevel Optimal -Force
+          Remove-Item -Recurse -Force $stage
 
       - name: Upload EXE and source ZIP
         uses: actions/upload-artifact@v4
