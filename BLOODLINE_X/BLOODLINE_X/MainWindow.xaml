@@ -1,7 +1,7 @@
 <Window x:Class="BLOODLINE_X.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="BLOODLINE X" Width="1280" Height="820" MinWidth="1050" MinHeight="700"
+        Title="ItzCyrus Macro" Width="1280" Height="820" MinWidth="1050" MinHeight="700"
         WindowStyle="None" ResizeMode="CanResize" Background="#080B09"
         Loaded="Window_Loaded" Closing="Window_Closing" StateChanged="Window_StateChanged">
     <Border BorderBrush="#26342A" BorderThickness="1" Background="#080B09">
@@ -12,10 +12,10 @@
                     <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                         <Border Width="24" Height="24" CornerRadius="7" Background="#B6FF35" Margin="0,0,9,0">
-                            <TextBlock Text="B" Foreground="#10160C" FontWeight="Black" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            <TextBlock Text="I" Foreground="#10160C" FontWeight="Black" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center" />
                         </Border>
-                        <TextBlock Text="BLOODLINE" FontSize="14" FontWeight="Black" VerticalAlignment="Center" />
-                        <TextBlock Text=" X" FontSize="14" FontWeight="Black" Foreground="#B6FF35" VerticalAlignment="Center" />
+                        <TextBlock Text="ItzCyrus" FontSize="14" FontWeight="Black" VerticalAlignment="Center" />
+                        <TextBlock Text=" Macro" FontSize="14" FontWeight="Black" Foreground="#B6FF35" VerticalAlignment="Center" />
                         <Border Background="#17231A" CornerRadius="8" Padding="8,3" Margin="14,0,0,0">
                             <TextBlock Text="DESKTOP EDITION" FontSize="9" Foreground="#A8C39E" FontWeight="Bold" />
                         </Border>
@@ -47,7 +47,7 @@
                         <StackPanel DockPanel.Dock="Bottom" Margin="3,0,3,0">
                             <Border Background="#121B15" BorderBrush="#28392B" BorderThickness="1" CornerRadius="12" Padding="12" Margin="0,0,0,12">
                                 <StackPanel>
-                                    <TextBlock Text="BLOODLINE X" FontWeight="Black" FontSize="12" />
+                                    <TextBlock Text="ItzCyrus Macro" FontWeight="Black" FontSize="12" />
                                     <TextBlock Text="Native Windows gaming suite" FontSize="10" Foreground="#84918A" Margin="0,3,0,8" />
                                     <TextBlock Text="Made with ♥ by ItzCyrus" FontSize="10" Foreground="#B6FF35" />
                                 </StackPanel>
