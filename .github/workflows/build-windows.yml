@@ -61,7 +61,7 @@ jobs:
         with:
           name: ItzCyrus-Macro-Windows-x64
           path: |
-            .\artifacts\publish\ItzCyrusMacro.exe
+            .\artifacts\publish\ItzCyrus Macro.exe
             .\artifacts\ItzCyrusMacro_Source.zip
           if-no-files-found: error
           retention-days: 30
