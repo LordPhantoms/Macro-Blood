@@ -1,4 +1,4 @@
-# BLOODLINE X
+# ItzCyrus Macro
 
 **Native Windows gaming utility — C# / WPF / .NET 10**
 
@@ -19,12 +19,12 @@ Install the .NET 10 SDK on Windows, then run:
 dotnet publish .\BLOODLINE_X\BLOODLINE_X\BLOODLINE_X.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o .\publish
 ```
 
-The generated executable is `publish/BLOODLINE_X.exe`.
+The generated executable is `publish/ItzCyrusMacro.exe`.
 
 ## Automated Windows build
 GitHub Actions builds the x64 self-contained EXE and attaches it together with a clean source ZIP to each successful workflow run:
 
-[Open BLOODLINE X Windows Release builds](https://github.com/LordPhantoms/Macro-Blood/actions/workflows/build-windows.yml)
+[Open ItzCyrus Macro Windows Release builds](https://github.com/LordPhantoms/Macro-Blood/actions/workflows/build-windows.yml)
 
 ## Macro behavior
 The original macro logic was inspected and ported to Windows input APIs: right mouse release triggers Q → E → Q → = with a 30 ms key-down duration for each key; Delete toggles the macro. No game memory modification or anti-cheat bypass is included.
