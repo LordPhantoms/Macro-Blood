@@ -1,4 +1,4 @@
-name: BLOODLINE X — Windows x64 Release
+name: ItzCyrus Macro — Windows x64 Release
 
 on:
   push:
@@ -53,15 +53,15 @@ jobs:
           New-Item -ItemType Directory -Force $stage | Out-Null
           robocopy '.\\BLOODLINE_X' $stage /E /XD bin obj .git /NFL /NDL /NJH /NJS
           if ($LASTEXITCODE -ge 8) { throw "Source staging failed with robocopy exit code $LASTEXITCODE" }
-          Compress-Archive -Path (Join-Path $stage '*') -DestinationPath '.\\artifacts\\BLOODLINE_X_Source.zip' -CompressionLevel Optimal -Force
+          Compress-Archive -Path (Join-Path $stage '*') -DestinationPath '.\\artifacts\\ItzCyrusMacro_Source.zip' -CompressionLevel Optimal -Force
           Remove-Item -Recurse -Force $stage
 
       - name: Upload EXE and source ZIP
         uses: actions/upload-artifact@v4
         with:
-          name: BLOODLINE-X-Windows-x64
+          name: ItzCyrus-Macro-Windows-x64
           path: |
-            .\artifacts\publish\BLOODLINE_X.exe
-            .\artifacts\BLOODLINE_X_Source.zip
+            .\artifacts\publish\ItzCyrusMacro.exe
+            .\artifacts\ItzCyrusMacro_Source.zip
           if-no-files-found: error
           retention-days: 30
