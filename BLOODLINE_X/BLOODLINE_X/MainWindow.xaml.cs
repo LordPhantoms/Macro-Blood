@@ -414,7 +414,7 @@ public partial class MainWindow : Window
     {
         var scroll = PageShell("Settings", "Application behavior and local preferences.", out var body);
         var app = Card("APPLICATION", "Changes are saved locally as you make them");
-        AddSettingToggle(app, "Run BLOODLINE X when Windows starts", _settings.StartWithWindows, value =>
+        AddSettingToggle(app, "Run ItzCyrus Macro when Windows starts", _settings.StartWithWindows, value =>
         {
             try { _startupService.SetEnabled(value, _settings.StartMinimized); _settings.StartWithWindows = value; SaveSettings(); }
             catch (Exception ex) { MessageBox.Show(ex.Message, "Startup setting", MessageBoxButton.OK, MessageBoxImage.Warning); }
@@ -438,7 +438,7 @@ public partial class MainWindow : Window
             }
         };
         defaults.Children.Add(defaultProfile);
-        defaults.Children.Add(Txt("Settings file: %LOCALAPPDATA%\\BLOODLINE X\\settings.json", 10, (Brush)FindResource("MutedBrush")));
+        defaults.Children.Add(Txt("Settings file: %LOCALAPPDATA%\\ItzCyrus Macro\\settings.json", 10, (Brush)FindResource("MutedBrush")));
         defaults.Children.Add(ActionButton("Restore Default Settings", RestoreDefaults, false, true));
         body.Children.Add(WrapCard(defaults));
         return scroll;
@@ -446,15 +446,15 @@ public partial class MainWindow : Window
 
     private UIElement BuildAboutPage()
     {
-        var scroll = PageShell("About BLOODLINE X", "A native Windows gaming utility suite.", out var body);
-        var brand = Card("BLOODLINE X", "Developed by ItzCyrus ♥");
+        var scroll = PageShell("About ItzCyrus Macro", "A native Windows gaming utility suite.", out var body);
+        var brand = Card("ItzCyrus Macro", "Developed by ItzCyrus ♥");
         brand.Children.Add(Txt("Made with ♥ by ItzCyrus", 16, (Brush)FindResource("AccentBrush"), FontWeights.Bold));
         brand.Children.Add(Txt("Version 1.0.0  •  Windows 10 / Windows 11  •  x64", 11, (Brush)FindResource("MutedBrush")));
         body.Children.Add(WrapCard(brand));
 
         var credits = Card("CREDITS", "Original macro lineage");
         credits.Children.Add(Txt("Original creators: AmirAlone and KasraKhaeN", 13, Brushes.White, FontWeights.SemiBold));
-        credits.Children.Add(Txt("BLOODLINE X is a native C# / WPF desktop implementation. The original key order and right-button-release trigger are retained.", 11, (Brush)FindResource("MutedBrush")));
+        credits.Children.Add(Txt("ItzCyrus Macro is a native C# / WPF desktop implementation. The original key order and right-button-release trigger are retained.", 11, (Brush)FindResource("MutedBrush")));
         body.Children.Add(WrapCard(credits));
 
         var community = Card("COMMUNITY", "Official community link");
@@ -659,7 +659,7 @@ public partial class MainWindow : Window
         if (_dashMacroStatus is not null) _dashMacroStatus.Text = "Macro: " + (enabled ? "ENABLED" : "DISABLED");
         HeaderStatus.Text = enabled ? "● MACRO READY" : "● MACRO PAUSED";
         SaveSettings();
-        if (_trayIcon?.Visible == true && _settings.NotificationsEnabled) _trayIcon.ShowBalloonTip(1600, "BLOODLINE X", enabled ? "Macro enabled" : "Macro disabled", WF.ToolTipIcon.Info);
+        if (_trayIcon?.Visible == true && _settings.NotificationsEnabled) _trayIcon.ShowBalloonTip(1600, "ItzCyrus Macro", enabled ? "Macro enabled" : "Macro disabled", WF.ToolTipIcon.Info);
     }
 
     private void UpdateMacroStep(string key, int index)
@@ -795,10 +795,10 @@ public partial class MainWindow : Window
             return;
         }
         if (_trayIcon is not null) return;
-        _trayIcon = new WF.NotifyIcon { Icon = System.Drawing.SystemIcons.Application, Text = "BLOODLINE X", Visible = true };
+        _trayIcon = new WF.NotifyIcon { Icon = System.Drawing.SystemIcons.Application, Text = "ItzCyrus Macro", Visible = true };
         _trayIcon.DoubleClick += (_, _) => Dispatcher.Invoke(ShowFromTray);
         var menu = new WF.ContextMenuStrip();
-        menu.Items.Add("Open BLOODLINE X", null, (_, _) => Dispatcher.Invoke(ShowFromTray));
+        menu.Items.Add("Open ItzCyrus Macro", null, (_, _) => Dispatcher.Invoke(ShowFromTray));
         menu.Items.Add("Emergency Stop", null, (_, _) => Dispatcher.Invoke(_macro.EmergencyStop));
         menu.Items.Add(new WF.ToolStripSeparator());
         menu.Items.Add("Exit", null, (_, _) => Dispatcher.Invoke(ExitFromTray));
