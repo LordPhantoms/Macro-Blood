@@ -1,8 +1,8 @@
-# BLOODLINE X — پروژه دسکتاپ ویندوز
+# ItzCyrus Macro — پروژه دسکتاپ ویندوز
 
 **Developed by ItzCyrus ♥**
 
-BLOODLINE X یک برنامه Native ویندوزی با C# و WPF است؛ وب‌سایت یا PWA نیست.
+ItzCyrus Macro یک برنامه Native ویندوزی با C# و WPF است؛ وب‌سایت یا PWA نیست.
 
 ## پیش‌نیاز ساخت
 
@@ -36,7 +36,7 @@ dotnet restore .\BLOODLINE_X.sln
 dotnet publish .\BLOODLINE_X\BLOODLINE_X.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -o .\publish
 ```
 
-فایل خروجی در `publish\BLOODLINE_X.exe` ساخته می‌شود.
+فایل خروجی در `publish\ItzCyrusMacro.exe` ساخته می‌شود.
 
 ## ساخت EXE با GitHub Actions
 
@@ -48,9 +48,9 @@ dotnet publish .\BLOODLINE_X\BLOODLINE_X.csproj -c Release -r win-x64 --self-con
 
 1. پوشه پروژه را در یک Repository گیت‌هاب قرار دهید و Push کنید.
 2. در مخزن، بخش **Actions** را باز کنید.
-3. گردش‌کار **Build BLOODLINE X (Windows x64)** را انتخاب کنید.
+3. گردش‌کار **Build ItzCyrus Macro (Windows x64)** را انتخاب کنید.
 4. روی **Run workflow** بزنید (یا با Push به شاخه `main` اجرای خودکار را انجام دهید).
-5. پس از پایان موفق، Artifact با نام `BLOODLINE-X-Windows-x64` را از اجرای Workflow دریافت کنید.
+5. پس از پایان موفق، Artifact با نام `ItzCyrus-Macro-Windows-x64` را از اجرای Workflow دریافت کنید.
 
 ## قابلیت‌های پیاده‌سازی‌شده
 
@@ -91,7 +91,7 @@ dotnet publish .\BLOODLINE_X\BLOODLINE_X.csproj -c Release -r win-x64 --self-con
 تنظیمات در مسیر زیر ذخیره می‌شوند:
 
 ```text
-%LOCALAPPDATA%\BLOODLINE X\settings.json
+%LOCALAPPDATA%\ItzCyrus Macro\settings.json
 ```
 
 امکانات شامل اجرای ویندوزی، شروع Minimized، Minimize to Tray، کنترل انیمیشن و اعلان‌ها است. ورودی‌های Startup در بخش FPS خواندنی هستند؛ مدیریت تغییرات Startup از صفحه تنظیمات خود ویندوز انجام می‌شود.
