@@ -1,4 +1,4 @@
-BLOODLINE X — package contents
+ItzCyrus Macro — package contents
 
 BLOODLINE_X.sln                         Visual Studio solution
 BLOODLINE_X/BLOODLINE_X.csproj          .NET 10 WPF project settings
