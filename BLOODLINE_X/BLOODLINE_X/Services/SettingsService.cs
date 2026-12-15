@@ -6,7 +6,7 @@ namespace BLOODLINE_X.Services;
 
 public sealed class SettingsService
 {
-    private readonly string _directory = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "BLOODLINE X");
+    private readonly string _directory = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ItzCyrus Macro");
     private string FilePath => Path.Combine(_directory, "settings.json");
     private readonly JsonSerializerOptions _options = new() { WriteIndented = true, PropertyNameCaseInsensitive = true };
 
@@ -14,7 +14,14 @@ public sealed class SettingsService
     {
         try
         {
-            if (!File.Exists(FilePath)) return new AppSettings();
+            if (!File.Exists(FilePath))
+            {
+                var legacyPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "BLOODLINE X", "settings.json");
+                if (!File.Exists(legacyPath)) return new AppSettings();
+                var legacySettings = JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(legacyPath), _options) ?? new AppSettings();
+                try { Save(legacySettings); } catch { /* Keep legacy settings readable if migration cannot be written. */ }
+                return legacySettings;
+            }
             var settings = JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(FilePath), _options) ?? new AppSettings();
             settings.CrosshairProfiles ??= [new CrosshairProfile { Name = "Default" }];
             if (settings.CrosshairProfiles.Count == 0) settings.CrosshairProfiles.Add(new CrosshairProfile { Name = "Default" });
