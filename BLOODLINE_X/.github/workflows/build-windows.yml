@@ -1,4 +1,4 @@
-name: Build BLOODLINE X (Windows x64)
+name: Build ItzCyrus Macro (Windows x64)
 
 on:
   workflow_dispatch:
@@ -32,6 +32,6 @@ jobs:
       - name: Upload Windows x64 artifact
         uses: actions/upload-artifact@v4
         with:
-          name: BLOODLINE-X-Windows-x64
-          path: .\artifacts\publish\BLOODLINE_X.exe
+          name: ItzCyrus-Macro-Windows-x64
+          path: .\artifacts\publish\ItzCyrusMacro.exe
           if-no-files-found: error
