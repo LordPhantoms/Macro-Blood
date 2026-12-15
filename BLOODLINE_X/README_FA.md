@@ -36,7 +36,7 @@ dotnet restore .\BLOODLINE_X.sln
 dotnet publish .\BLOODLINE_X\BLOODLINE_X.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -o .\publish
 ```
 
-فایل خروجی در `publish\ItzCyrusMacro.exe` ساخته می‌شود.
+فایل خروجی در `publish\ItzCyrus Macro.exe` ساخته می‌شود.
 
 ## ساخت EXE با GitHub Actions
 
