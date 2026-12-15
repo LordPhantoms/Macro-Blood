@@ -5,7 +5,7 @@ namespace BLOODLINE_X.Services;
 public sealed class StartupService
 {
     private const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
-    private const string AppValue = "ItzCyrusMacro";
+    private const string AppValue = "ItzCyrus Macro";
 
     public bool IsEnabled()
     {
