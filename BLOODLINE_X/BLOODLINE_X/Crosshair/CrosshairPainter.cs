@@ -9,7 +9,7 @@ public static class CrosshairPainter
     public static void Draw(DrawingContext dc, CrosshairProfile profile, Point center, double scale = 1)
     {
         Color color;
-        try { color = (Color)new ColorConverter().ConvertFromString(profile.Color)!; }
+        try { color = (Color)ColorConverter.ConvertFromString(profile.Color)!; }
         catch { color = Color.FromRgb(182, 255, 53); }
         color.A = (byte)Math.Clamp(profile.Opacity * 255 / 100, 0, 255);
         var brush = new SolidColorBrush(color);
